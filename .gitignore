@@ -1,0 +1,8 @@
+__pycache__/
+exp/
+models/
+*.pt
+mem-*.txt
+states-*.txt
+actions-*.txt
+trainable-*.txt
