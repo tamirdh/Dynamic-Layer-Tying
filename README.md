@@ -11,25 +11,29 @@ This repository contains the implementation of the research presented in the pap
 
 ### Prerequisites
 
-- Python 3.9 or higher
-- PyTorch 2.0.1 or higher
-- transformers 4.3 or higher
-- accelerate 0.27.0 or higher
+- Python 3.12 (tested)
+- See `requirements.txt` for the exact tested versions
 
 
 ### Installation
 
 1. Clone the repository:
    ```bash
-   git clone https://github.com/yourgithubusername/dynamic-layer-tying.git
+   git clone https://github.com/tamirdh/Dynamic-Layer-Tying.git
     ```
-2. Install the required dependencies
+2. Install the required dependencies:
+   ```bash
+   pip install -r requirements.txt
+   ```
 3. To run a DQN experiment, run the following command:
    ```bash
    cd code
    accelerate launch dqn_trainer.py --bptt=<Sequenece length> --batch_size=<Training batch size> --eval_batch_size=<Evaluation batch size> --dataset=<Dataset name> --nlayers=<Number of decoder layers> --lr=<Learning rate> --emsize=<Embedding size> --nhead=<Number of attention heads per decoder block> --exp=<Experiment name> --epochs=<Number of training epochs>
    ```
-4. To run a BERT model update [line 625 of dqn_trainer.py](code/dqn_trainer.py#L625).
+4. To run a BERT model, swap the commented `CustomBert` line in `setup_training`
+   (`code/dqn_trainer.py`) for the `DynamicGPT`/`CustomLLAMA2` line below it.
+   Note GLUE/SQuAD runs first load a pretrained checkpoint from
+   `code/models/unwrappedModel.pt`, which is not included in this repo.
 
 
 ## Citation
